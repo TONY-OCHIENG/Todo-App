@@ -8,13 +8,17 @@ import Header from "../../../components/Header";
 import TodoInput from "../../../components/TodoInput";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import LoadingSpinner from "../../../components/LoadingSpinner";
+import { Doc } from "../../../convex/_generated/dataModel";
+
+type Todo = Doc<"todos">
 
 export default function Index() {
   const { toggleDarkMode,colors } = useTheme()
   const styles = createHomeStyles(colors)
   const todos = useQuery(api.todos.getTodos)
   const isLoading = todos === undefined
-  if (isLoading) return
+  if (isLoading) return <LoadingSpinner/>
   return (
     <LinearGradient colors={colors.gradients.background} style={styles.container}>
       <StatusBar barStyle={colors.statusBarStyle}/>
