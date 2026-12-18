@@ -1,0 +1,23 @@
+
+import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
+import useTheme from "../../../hook/useTheme";
+
+export default function Index() {
+  const { toggleDarkMode } = useTheme()
+  return (
+    <View style={styles.container}>
+      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <TouchableOpacity onPress={toggleDarkMode}>
+        <Text>Toggle darkMode</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
