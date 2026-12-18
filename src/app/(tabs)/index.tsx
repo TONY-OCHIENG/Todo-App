@@ -55,6 +55,20 @@ export default function Index() {
               {item.isCompleted && <Ionicons name="checkmark" size={18} color="#fff" />}
             </LinearGradient>
           </TouchableOpacity>
+          <View style={styles.todoTextContainer}>
+            <Text
+            style={[
+              styles.todoText,
+              item.isCompleted && {
+                textDecorationLine:'line-through',
+                color: colors.textMuted,
+                opacity: 0.6
+              }
+            ]}
+            >
+              {item.text}
+            </Text>
+          </View>
         </LinearGradient>
       </View>
     )    
