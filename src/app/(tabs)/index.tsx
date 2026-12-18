@@ -11,6 +11,7 @@ import { api } from "../../../convex/_generated/api";
 import LoadingSpinner from "../../../components/LoadingSpinner";
 import { Doc, Id } from "../../../convex/_generated/dataModel";
 import { Ionicons } from "@expo/vector-icons";
+import EmptyState from "../../../components/EmptyState";
 
 type Todo = Doc<"todos">
 
@@ -97,6 +98,8 @@ export default function Index() {
           keyExtractor={(item) =>item._id}
           style={styles.todoList}
           contentContainerStyle={styles.todoListContent}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={<EmptyState/>}
           />
           <Text>Edit src/app/index.tsx to edit this screen.</Text>
           <TouchableOpacity onPress={toggleDarkMode}>
