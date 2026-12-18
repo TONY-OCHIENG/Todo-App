@@ -57,17 +57,29 @@ export default function Index() {
           </TouchableOpacity>
           <View style={styles.todoTextContainer}>
             <Text
-            style={[
-              styles.todoText,
-              item.isCompleted && {
-                textDecorationLine:'line-through',
-                color: colors.textMuted,
-                opacity: 0.6
-              }
-            ]}
+              style={[
+                styles.todoText,
+                item.isCompleted && {
+                  textDecorationLine:'line-through',
+                  color: colors.textMuted,
+                  opacity: 0.6
+                }
+              ]}
             >
               {item.text}
             </Text>
+             <View style={styles.todoActions}>
+                <TouchableOpacity onPress={() => {}} activeOpacity={0.8}>
+                  <LinearGradient colors={colors.gradients.warning} style={styles.actionButton}>
+                    <Ionicons name="pencil" size={14} color="#fff" />
+                  </LinearGradient>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => {}} activeOpacity={0.8}>
+                  <LinearGradient colors={colors.gradients.danger} style={styles.actionButton}>
+                    <Ionicons name="trash" size={14} color="#fff" />
+                  </LinearGradient>
+                </TouchableOpacity>
+              </View>
           </View>
         </LinearGradient>
       </View>
