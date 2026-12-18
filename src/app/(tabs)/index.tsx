@@ -1,5 +1,5 @@
 
-import { Text, View, StyleSheet, TouchableOpacity, StatusBar, FlatList } from "react-native";
+import { Text, View, StyleSheet, TouchableOpacity, StatusBar, FlatList, Alert } from "react-native";
 import useTheme from "../../../hook/useTheme";
 import { createHomeStyles } from "@/assets/styles/home.styles";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -9,7 +9,7 @@ import TodoInput from "../../../components/TodoInput";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import LoadingSpinner from "../../../components/LoadingSpinner";
-import { Doc } from "../../../convex/_generated/dataModel";
+import { Doc, Id } from "../../../convex/_generated/dataModel";
 import { Ionicons } from "@expo/vector-icons";
 
 type Todo = Doc<"todos">
@@ -20,6 +20,16 @@ export default function Index() {
   const todos = useQuery(api.todos.getTodos)
   const toggleTodo = useMutation(api.todos.toggleTodo)
   const isLoading = todos === undefined
+  
+  const handleToggleTodo = async (id: Id<'todos'>) => {
+    try {
+      await toggleTodo({id})
+    } catch (error) {
+      console.log(error)
+      Alert.alert("Error, Failed to toggle todo")      
+    }
+  }
+
   if (isLoading) return <LoadingSpinner/>
 
   const renderTodoItem = ({ item }: { item: Todo }) => {
