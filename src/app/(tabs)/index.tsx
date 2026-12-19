@@ -1,5 +1,5 @@
 
-import { Text, View, TouchableOpacity, StatusBar, FlatList, Alert } from "react-native";
+import { Text, View, TouchableOpacity, StatusBar, FlatList, Alert, TextInput } from "react-native";
 import useTheme from "../../../hook/useTheme";
 import { createHomeStyles } from "@/assets/styles/home.styles";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -71,59 +71,92 @@ export default function Index() {
  
   if (isLoading) return <LoadingSpinner/>
 
-  const renderTodoItem = ({ item }: { item: Todo }) => {
-    return (
-      <View style={styles.todoItemWrapper}>
-        <LinearGradient colors={colors.gradients.surface}
-        style={styles.todoItem}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        >
-          <TouchableOpacity
-            style={styles.checkbox}
-            activeOpacity={0.7}
-            onPress={() => handleToggleTodo(item._id)}
+    const renderTodoItem = ({ item }: { item: Todo }) => {
+      const isEditing = editingId === item._id;
+      return (
+        <View style={styles.todoItemWrapper}>
+          <LinearGradient
+            colors={colors.gradients.surface}
+            style={styles.todoItem}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
           >
-            <LinearGradient
-              colors={item.isCompleted ? colors.gradients.success : colors.gradients.muted}
-              style={[
-                styles.checkboxInner,
-                { borderColor: item.isCompleted ? "transparent" : colors.border },
-              ]}
+            <TouchableOpacity
+              style={styles.checkbox}
+              activeOpacity={0.7}
+              onPress={() => handleToggleTodo(item._id)}
             >
-              {item.isCompleted && <Ionicons name="checkmark" size={18} color="#fff" />}
-            </LinearGradient>
-          </TouchableOpacity>
-          <View style={styles.todoTextContainer}>
-            <Text
-              style={[
-                styles.todoText,
-                item.isCompleted && {
-                  textDecorationLine:'line-through',
-                  color: colors.textMuted,
-                  opacity: 0.6
-                }
-              ]}
-            >
-              {item.text}
-            </Text>
-             <View style={styles.todoActions}>
-                <TouchableOpacity onPress={() => handleEditTodo(item)} activeOpacity={0.8}>
-                  <LinearGradient colors={colors.gradients.warning} style={styles.actionButton}>
-                    <Ionicons name="pencil" size={14} color="#fff" />
-                  </LinearGradient>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => handleDeleteTodo(item._id)} activeOpacity={0.8}>
-                  <LinearGradient colors={colors.gradients.danger} style={styles.actionButton}>
-                    <Ionicons name="trash" size={14} color="#fff" />
-                  </LinearGradient>
-                </TouchableOpacity>
+              <LinearGradient
+                colors={item.isCompleted ? colors.gradients.success : colors.gradients.muted}
+                style={[
+                  styles.checkboxInner,
+                  { borderColor: item.isCompleted ? "transparent" : colors.border },
+                ]}
+              >
+                {item.isCompleted && <Ionicons name="checkmark" size={18} color="#fff" />}
+              </LinearGradient>
+            </TouchableOpacity>
+
+            {isEditing ? (
+              <View style={styles.editContainer}>
+                <TextInput
+                  style={styles.editInput}
+                  value={editText}
+                  onChangeText={setEditText}
+                  autoFocus
+                  multiline
+                  placeholder="Edit your todo..."
+                  placeholderTextColor={colors.textMuted}
+                />
+                <View style={styles.editButtons}>
+                  <TouchableOpacity onPress={handleSaveEdit} activeOpacity={0.8}>
+                    <LinearGradient colors={colors.gradients.success} style={styles.editButton}>
+                      <Ionicons name="checkmark" size={16} color="#fff" />
+                      <Text style={styles.editButtonText}>Save</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity onPress={handleCancelEdit} activeOpacity={0.8}>
+                    <LinearGradient colors={colors.gradients.muted} style={styles.editButton}>
+                      <Ionicons name="close" size={16} color="#fff" />
+                      <Text style={styles.editButtonText}>Cancel</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
               </View>
-          </View>
-        </LinearGradient>
-      </View>
-    )    
-  }
+            ) : (
+              <View style={styles.todoTextContainer}>
+                <Text
+                  style={[
+                    styles.todoText,
+                    item.isCompleted && {
+                      textDecorationLine: "line-through",
+                      color: colors.textMuted,
+                      opacity: 0.6,
+                    },
+                  ]}
+                >
+                  {item.text}
+                </Text>
+
+                <View style={styles.todoActions}>
+                  <TouchableOpacity onPress={() => handleEditTodo(item)} activeOpacity={0.8}>
+                    <LinearGradient colors={colors.gradients.warning} style={styles.actionButton}>
+                      <Ionicons name="pencil" size={14} color="#fff" />
+                    </LinearGradient>
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={() => handleDeleteTodo(item._id)} activeOpacity={0.8}>
+                    <LinearGradient colors={colors.gradients.danger} style={styles.actionButton}>
+                      <Ionicons name="trash" size={14} color="#fff" />
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+          </LinearGradient>
+        </View>
+      );
+  };
   return (
     <LinearGradient colors={colors.gradients.background} style={styles.container}>
       <StatusBar barStyle={colors.statusBarStyle}/>
