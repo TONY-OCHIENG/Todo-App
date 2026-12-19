@@ -12,11 +12,14 @@ import LoadingSpinner from "../../../components/LoadingSpinner";
 import { Doc, Id } from "../../../convex/_generated/dataModel";
 import { Ionicons } from "@expo/vector-icons";
 import EmptyState from "../../../components/EmptyState";
+import { useState } from "react";
 
 type Todo = Doc<"todos">
 
 export default function Index() {
   const { toggleDarkMode,colors } = useTheme()
+  const [editingId, setEditingId] = useState<Id<"todos"> | null>(null);
+  const [editText, setEditText] = useState("");
   const styles = createHomeStyles(colors)
   const todos = useQuery(api.todos.getTodos)
   const toggleTodo = useMutation(api.todos.toggleTodo)
@@ -38,6 +41,11 @@ export default function Index() {
       { text: "Cancel", style: "cancel" },
       { text: "Delete", style: "destructive", onPress: () => deleteTodo({ id }) },
     ]);
+  };
+
+  const handleEditTodo = (todo: Todo) => {
+    setEditText(todo.text);
+    setEditingId(todo._id);
   };
 
  
@@ -80,7 +88,7 @@ export default function Index() {
               {item.text}
             </Text>
              <View style={styles.todoActions}>
-                <TouchableOpacity onPress={() => {}} activeOpacity={0.8}>
+                <TouchableOpacity onPress={() => handleEditTodo(item)} activeOpacity={0.8}>
                   <LinearGradient colors={colors.gradients.warning} style={styles.actionButton}>
                     <Ionicons name="pencil" size={14} color="#fff" />
                   </LinearGradient>
