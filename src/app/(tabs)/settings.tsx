@@ -1,13 +1,14 @@
-import { createSettingsStyles } from "@/assets/styles/settings.styles";
-import DangerZone from "@/components/DangerZone";
-import Preferences from "@/components/Preferences";
-import ProgressStats from "@/components/ProgressStats";
+
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import useTheme from "../../../hook/useTheme";
+import { createSettingsStyles } from "@/assets/styles/settings.style";
+import ProgressStats from "../../../components/ProgressStats";
+import Preferences from "../../../components/Preferences";
+import DangerZone from "../../../components/DangerZone";
 
 const SettingsScreen = () => {
   const { colors } = useTheme();
