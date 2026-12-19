@@ -24,6 +24,7 @@ export default function Index() {
   const todos = useQuery(api.todos.getTodos)
   const toggleTodo = useMutation(api.todos.toggleTodo)
   const deleteTodo = useMutation(api.todos.deleteTodo);
+  const updateTodo = useMutation(api.todos.updateTodo);
   const isLoading = todos === undefined
   
   const handleToggleTodo = async (id: Id<'todos'>) => {
@@ -47,6 +48,25 @@ export default function Index() {
     setEditText(todo.text);
     setEditingId(todo._id);
   };
+
+  const handleSaveEdit = async () => {
+    if (editingId) {
+      try {
+        await updateTodo({ id: editingId, text: editText.trim() });
+        setEditingId(null);
+        setEditText("");
+      } catch (error) {
+        console.log("Error updating todo", error);
+        Alert.alert("Error", "Failed to update todo");
+      }
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditText("");
+  };
+
 
  
   if (isLoading) return <LoadingSpinner/>
